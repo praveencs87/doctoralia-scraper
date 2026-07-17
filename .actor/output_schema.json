@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Doctoralia Scraper Output",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "dataset": {
+            "title": "Extracted Doctoralia Profiles",
+            "type": "string",
+            "description": "Dataset containing scraped medical professional profiles",
+            "template": "default"
+        }
+    }
+}

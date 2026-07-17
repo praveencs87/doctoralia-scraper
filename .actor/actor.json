@@ -1,0 +1,48 @@
+{
+    "actorSpecification": 1,
+    "name": "doctoralia-scraper",
+    "title": "Doctoralia Scraper",
+    "description": "Scrape Doctoralia to extract healthcare professional profiles, specialties, clinic locations, and review metrics.",
+    "version": "1.0",
+    "isPublic": true,
+    "seoTitle": "Doctoralia Scraper: Extract Doctors & Clinics",
+    "seoDescription": "Scrape Doctoralia (Spain, LatAm) to extract medical professional profiles, clinic addresses, patient reviews, and consultation fees for healthcare CRM building.",
+    "categories": ["HEALTHCARE", "DATA_EXTRACTION", "LEAD_GENERATION"],
+    "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 4096
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "dockerfile": "../Dockerfile",
+    "minMemoryMbytes": 1024,
+    "maxMemoryMbytes": 8192,
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingEvents": [
+        {
+            "eventName": "apify-actor-start",
+            "pricePerEvent": 0.00005,
+            "description": "Charged once when Actor starts"
+        },
+        {
+            "eventName": "doctor-extracted",
+            "pricePerEvent": 0.003,
+            "description": "Charged per doctor profile extracted"
+        }
+    ],
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "title": "Extracted Doctoralia Profiles",
+            "views": {
+                "overview": {
+                    "title": "Overview",
+                    "transformation": {
+                        "fields": ["name", "specialties", "clinic", "address", "url"]
+                    }
+                }
+            }
+        }
+    }
+}

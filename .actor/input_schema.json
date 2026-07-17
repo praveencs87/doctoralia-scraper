@@ -1,0 +1,33 @@
+{
+    "title": "Doctoralia Scraper Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "List of Doctoralia search URLs (e.g. https://www.doctoralia.com.mx/cardiologo/ciudad-de-mexico).",
+            "editor": "requestListSources",
+            "default": [{"url": "https://www.doctoralia.com.mx/cardiologo/ciudad-de-mexico"}],
+            "prefill": [{"url": "https://www.doctoralia.com.mx/cardiologo/ciudad-de-mexico"}]
+        },
+        "maxItems": {
+            "title": "Max Items",
+            "type": "integer",
+            "description": "Maximum number of profiles to extract",
+            "editor": "number",
+            "minimum": 1,
+            "default": 100,
+            "prefill": 100
+        },
+        "proxyConfiguration": {
+            "title": "Proxy Configuration",
+            "type": "object",
+            "description": "Proxy settings. Apify Datacenter or Residential proxies recommended.",
+            "editor": "proxy",
+            "default": { "useApifyProxy": true },
+            "prefill": { "useApifyProxy": true }
+        }
+    },
+    "required": ["startUrls"]
+}
